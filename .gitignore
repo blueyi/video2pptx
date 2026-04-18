@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# Test/coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Artifacts
+*.pptx
+*.mp4
+*.mkv
+*.png
+*.jpg
+!tests/fixtures/**/*.png
+!tests/fixtures/**/*.jpg
+/out/
+/tmp/

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video2pptx"
+version = "0.1.0"
+description = "Reconstruct a PPT (.pptx) from a screen-recorded slide deck video."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "blueyi" }]
+keywords = ["video", "ppt", "slides", "opencv", "ffmpeg", "pptx"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "numpy>=1.23",
+    "opencv-python>=4.5",
+    "python-pptx>=0.6.21",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4",
+]
+headless = [
+    "opencv-python-headless>=4.5",
+]
+
+[project.scripts]
+video2pptx = "video2pptx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
